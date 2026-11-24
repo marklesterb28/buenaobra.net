@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>cvs test</title>
+<label for="about">About</label><textarea id="about"></textarea>
+<input aria-label="Company" value="Old Co">
+<div><label><input type="checkbox" checked> Notify network</label></div>
+<div contenteditable="true" aria-label="Rich bullets">x</div>
+<script>
+  // Mimic a controlled component: state only updates from input events, like React.
+  window.state = {};
+  document.addEventListener('input', (e) => { state[e.target.id || e.target.getAttribute('aria-label')] = e.target.value ?? e.target.innerText; });
+</script>
+<script src="helpers.js"></script>
+
