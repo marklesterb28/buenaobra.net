@@ -1,6 +1,6 @@
 ---
 name: cv-sync
-description: Propagate a change in Lester's CV (site/resume.html) to the resume PDF, buenaobra.net and every job profile (Upwork, LinkedIn, Indeed, SEEK/Jobstreet/Jobsdb, OnlineJobs.ph, GitHub README) and JOB-PROFILES.md. Use after any resume.html edit, or when asked to sync, update or check the job profiles.
+description: Propagate a change in Lester's CV (site/resume.html) to the resume PDF, buenaobra.net and every job profile (Upwork, LinkedIn, Indeed, SEEK/Jobstreet/Jobsdb, OnlineJobs.ph, Contra, GitHub README) and JOB-PROFILES.md. Use after any resume.html edit, or when asked to sync, update or check the job profiles.
 ---
 
 # cv-sync
@@ -49,7 +49,7 @@ string literal. After `cvs.set`, do one real keystroke in the field (click it, t
 Save yourself. Re-paste `helpers.js` after any navigation.
 
 Limits to lint against: Upwork title 70, Upwork overview 5000 with `noLinks: true`,
-Upwork "Other experiences" subject 70.
+Upwork "Other experiences" subject 70, Contra bio 400.
 
 Resume file uploads (`file_upload` with `job-search/cv-release/Mark-Lester-Buenaobra-Resume.pdf`):
 SEEK (make it default, delete the old copy; deleting needs Lester's OK) and OnlineJobs.ph
