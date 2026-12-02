@@ -301,15 +301,20 @@
               alt="A grid of 19 glitchwall themes, each showing live tool-call cards from made-up demo sessions: phosphor, drafting, newsprint, nightprint, neon, fieldops, duplicator, sleeve, matrix, amber, synthwave, msdos, bsod, cyanotype, notebook, oracle, orb, scope and chalkboard.">
           </a>
           <div class="body">
-            <h4><a class="plink" href="https://marklesterb28.github.io/glitchwall/" target="_blank" rel="noopener">glitchwall ↗</a> <span class="pstat">v0.5.1 · open source</span></h4>
+            <h4><a class="plink" href="https://marklesterb28.github.io/glitchwall/" target="_blank" rel="noopener">glitchwall ↗</a> <span class="pstat">v0.6.2 · open source</span></h4>
             <p>A local-only live desktop wallpaper for Windows that shows what a coding agent (Claude Code) is doing as it works. Each tool call appears as a card the moment it runs, and secrets are masked before anything reaches the screen. Built to be safe on stream, with a pause switch that blanks everything at once. I designed it and reviewed every change; AI coding agents wrote the code.</p>
             <ul class="facts">
-              <li>Native Windows renderer in Rust with Direct2D and DirectWrite, one window per screen behind the desktop icons. It cut CPU from 34% of one core to 6.5% and memory from 699 MB to 153 MB, about a fifth of each.</li>
-              <li>19 themes and 27 backgrounds, all 18 theme backgrounds ported natively. Frame rates of 1 to 30 fps per background, 60 only during card transitions, and it sleeps while the screen is covered, fullscreen or locked.</li>
+              <li>Native Windows renderer in Rust with Direct2D and DirectWrite, one window per screen behind the desktop icons. It cut CPU from 34% of one core to 6% and memory from 699 MB to 117 MB.</li>
+              <li>19 themes and 26 backgrounds (plus a plain one), all drawn natively. Frame rates of 1 to 30 fps per background, 60 only during card transitions, and it sleeps while the screen is covered, fullscreen or locked.</li>
               <li>Python feed (standard library only) with redaction and access checks, a canvas web renderer for OBS, macOS and Linux, a settings window, multi-monitor support and display scaling.</li>
             </ul>
             <p class="tags">Python · Rust · Direct2D · DirectWrite · JavaScript canvas · WebView2 · MIT licence · <a class="plink" href="https://github.com/marklesterb28/glitchwall" target="_blank" rel="noopener">source on GitHub</a></p>
           </div>
+        </article>
+        <article class="proj">
+          <h4><a class="plink" href="https://marklesterb28.github.io/resumecho/" target="_blank" rel="noopener">Resumecho ↗</a> <span class="pstat">v0.1.0 · open source</span></h4>
+          <p>A browser extension that keeps one master resume on your own computer and fills it into your LinkedIn, Indeed, Upwork, SEEK and OnlineJobs.ph profiles, each in the shape and limits that site accepts. It can also match a job ad against your resume and give plain advice on common mistakes. Local-only, no AI needed, and it never presses Save for you. Submitted to the Microsoft Edge and Firefox add-on stores, in review.</p>
+          <p class="tags">JavaScript · browser extension · JSON Resume · <a class="plink" href="https://github.com/marklesterb28/resumecho" target="_blank" rel="noopener">source on GitHub</a></p>
         </article>
         <article class="proj">
           <h4>ChoreCast</h4>
