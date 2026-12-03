@@ -106,27 +106,20 @@ VMS = [
         ("Renovate", "weekly update PRs"),
         ("Ansible", "config + patching"),
     ], (TAILNET,)),
-    ("psa", "PSA and ticketing lab", [
-        ("ITFlow", "PSA, tickets, invoices"),
-        "  Apache + MariaDB",
-        ("cloudflared", "→ public PSA site"),
-        "  Cloudflare Access in front",
-    ], (TUNNEL,)),
     ("vault", "secrets", [
         ("Vaultwarden", "passwords"),
         "  tailnet only, no public name",
         ("Beszel agent", "metrics"),
     ], (TAILNET,)),
-    ("apps", "things I build", [
-        ("ChoreCast", "household chores app"),
-        "  own repo, Docker Compose",
-    ], ()),
-    ("radio", "music for the family", [
-        ("SUB/WAVE", "24/7 radio with an AI DJ"),
-        "  plays the Navidrome library",
-        "  free LLM writes, local voice speaks",
-        ("cloudflared", "→ public, admin behind Access"),
-    ], (TUNNEL,)),
+    ("ops", "API token vault", [
+        ("OpenBao", "every API token lives here"),
+        ("Beszel agent", "metrics"),
+    ], (TAILNET,)),
+    ("auto", "automation", [
+        ("n8n", "one-button jobs, webhooks"),
+        ("Forgejo runner", "Actions, deploys"),
+        ("Beszel agent", "metrics"),
+    ], (TAILNET,)),
 ]
 
 # ------------------------------------------------------------------ draw
@@ -137,8 +130,8 @@ add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" '
     f'font-family="{MONO}" role="img" aria-labelledby="t d">')
 add('<title id="t">Lester\'s homelab network</title>'
     '<desc id="d">Cloudflare and Tailscale at the edge, an ISP router and one flat LAN, a Proxmox host '
-    'running a VM per role (dns, caddy, hub, psa, vault, apps, radio) and a Windows desktop for media, '
-    'with single sign-on through Pocket ID and automation through Ansible, Renovate, Gatus, Beszel and ntfy.</desc>')
+    'running a VM per role (dns, caddy, hub, vault, ops, auto) and a Windows desktop for media, '
+    'with single sign-on through Pocket ID and automation through n8n, Ansible, Renovate, Gatus, Beszel and ntfy.</desc>')
 add('<defs>'
     '<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">'
     '<path d="M24 0H0V24" fill="none" stroke="#1f241f" stroke-width="1"/></pattern>'
@@ -152,7 +145,7 @@ add(f'<rect width="{W}" height="{H}" fill="url(#grid)"/>')
 text(40, 52, "HOMELAB//NET", size=30, fill=NEON, weight=800)
 text(290, 52, "network diagram", size=20, fill=MINT)
 text(40, 76, "> one Proxmox host, one Windows desktop, one flat LAN, Tailscale for away-from-home", size=13, fill=DIM)
-text(W - 40, 52, "Nov 2026", size=14, fill=DIM, anchor="end")
+text(W - 40, 52, "Dec 2026", size=14, fill=DIM, anchor="end")
 text(W - 40, 72, "a VM per role · managed as code", size=11, fill=DIM, anchor="end")
 
 # ---- top row: internet, Cloudflare, Tailscale, legend
@@ -171,16 +164,16 @@ for i, s in enumerate([
     "Email Routing → my inbox",
     "*.buenaobra.net → caddy,",
     "  reachable only over Tailscale",
-    "radio: Tunnel → radio, public",
+    "DNS only: no open ports at home",
 ]):
     text(cx + 16, cy + 78 + i * 19, s, size=12, fill=DIM if s.startswith("  ") else TEXT)
-text(cx + 300, cy + 56, "PSA site", size=14, fill=TEXT, weight=700)
-for i, s in enumerate([
-    "Tunnel → psa (ITFlow)",
-    "Access: email one-time PIN",
-    "no open ports at home",
+text(cx + 300, cy + 56, "Certificates", size=14, fill=TEXT, weight=700)
+for i, s_ in enumerate([
+    "Let's Encrypt via DNS-01",
+    "one wildcard for *.buenaobra.net",
+    "issued to Traefik, auto-renewed",
 ]):
-    text(cx + 300, cy + 78 + i * 19, s, size=12, fill=TEXT)
+    text(cx + 300, cy + 78 + i * 19, s_, size=12, fill=TEXT)
 text(cx + 16, cy + ch - 14, "DNSSEC · TLS 1.2+ · Full (strict) · DMARC", size=11, fill=DIM)
 
 tx, ty, tw, th = 910, 100, 470, 200
@@ -201,16 +194,12 @@ box(lx, ly, lw, lh, stroke=LINE, fill=PANEL)
 text(lx + 16, ly + 28, "Legend", size=15, fill=MINT, weight=700)
 line([(lx + 16, ly + 52), (lx + 76, ly + 52)], stroke=NEON, sw=3)
 text(lx + 90, ly + 56, "Ethernet, 1 Gbps LAN", size=12)
-line([(lx + 16, ly + 80), (lx + 76, ly + 80)], stroke=CF, sw=2, dash="7 5")
-text(lx + 90, ly + 84, "Cloudflare Tunnel", size=12)
-line([(lx + 16, ly + 108), (lx + 76, ly + 108)], stroke=TS, sw=2, dash="2 4")
-text(lx + 90, ly + 112, "Tailscale (encrypted)", size=12)
-badge(lx + 16, ly + 140, "SSO", NEON)
-text(lx + 90, ly + 140, "Pocket ID passkey first", size=12)
-badge(lx + 16, ly + 166, "tailnet", TS)
-text(lx + 90, ly + 166, "node is on Tailscale", size=12)
-badge(lx + 16, ly + 190, "tunnel", CF)
-text(lx + 90, ly + 190, "published via Cloudflare", size=12)
+line([(lx + 16, ly + 80), (lx + 76, ly + 80)], stroke=TS, sw=2, dash="2 4")
+text(lx + 90, ly + 84, "Tailscale (encrypted)", size=12)
+badge(lx + 16, ly + 116, "SSO", NEON)
+text(lx + 90, ly + 116, "Pocket ID passkey first", size=12)
+badge(lx + 16, ly + 148, "tailnet", TS)
+text(lx + 90, ly + 148, "node is on Tailscale", size=12)
 
 # ---- router and LAN backbone
 rx, ry, rw, rh = 120, 330, 420, 64
@@ -234,34 +223,28 @@ line([(px + 540, BACKBONE_Y), (px + 540, py)], stroke=NEON, sw=3)
 cw_, gap = 340, 20
 cols = [px + 20, px + 20 + cw_ + gap, px + 20 + 2 * (cw_ + gap)]
 placement = {
-    "dns": (cols[0], py + 70, 170), "psa": (cols[0], py + 260, 170),
-    "caddy": (cols[1], py + 70, 200), "vault": (cols[1], py + 290, 150),
-    "hub": (cols[2], py + 70, 250), "apps": (cols[2], py + 335, 105),
-    "radio": (cols[0], py + 450, 150),
+    "dns": (cols[0], py + 70, 170), "ops": (cols[0], py + 260, 110),
+    "caddy": (cols[1], py + 70, 200), "vault": (cols[1], py + 290, 140),
+    "hub": (cols[2], py + 70, 250), "auto": (cols[2], py + 340, 130),
 }
 for name, meta, items, tags in VMS:
     x, y, h = placement[name]
     node(x, y, cw_, h, name, meta, items, tags)
 
-# names box beside the radio card
-rtx, rty = cols[1], py + 450
-box(rtx, rty, pw - 40 - cw_ - gap, 150, stroke=LINE, fill=BG2)
+# names box under the VM cards
+rtx, rty = cols[0], py + 450
+box(rtx, rty, 2 * cw_ + gap, 142, stroke=LINE, fill=BG2)
 text(rtx + 16, rty + 26, "https://<service>.buenaobra.net", size=14, fill=MINT, weight=700)
 for i, t in enumerate([
     "every name → caddy → service · one wildcard certificate",
     "admin UIs sit behind Pocket ID single sign-on",
     "nothing is port-forwarded; names resolve at home or over Tailscale",
-    "only the PSA and the radio are public, through Cloudflare Tunnels",
+    "the only public site is this one, on Cloudflare Pages",
 ]):
     yy = rty + 56 + i * 24
     text(rtx + 16, yy, "›", size=13, fill=NEON, weight=700)
     text(rtx + 30, yy, t, size=12)
-badge(rtx + 420, rty + 80, "SSO", NEON)
-
-# Tunnel: Cloudflare → psa (around the left edge)
-line([(cx + 340, cy + ch), (cx + 340, 316), (26, 316), (26, py + 345), (cols[0], py + 345)],
-     stroke=CF, sw=2, dash="7 5")
-line([(26, py + 345), (26, py + 525), (cols[0], py + 525)], stroke=CF, sw=2, dash="7 5")  # → radio
+badge(rtx + 450, rty + 80, "SSO", NEON)
 
 # ---- desktop
 kx, ky, kw, kh = 1170, 470, 590, 330
@@ -293,13 +276,12 @@ for i, (d, apps) in enumerate([
     ("TV", "Jellyfin · music"),
     ("phones + tablet", "Jellyfin · music · browser"),
     ("browsers", "dashboard start page"),
-    ("radio players", "VLC · browser · the family's phones"),
 ]):
     y = cly + 66 + i * 40
     box(clx + 20, y - 22, clw - 40, 32, stroke=LINE, fill=BG2)
     text(clx + 34, y, d, size=13, fill=TEXT, weight=700)
     text(clx + 230, y, apps, size=12, fill=DIM)
-    if d not in ("browsers", "radio players"):
+    if d != "browsers":
         badge(clx + clw - 100, y, "tailnet", TS)
 
 # ---- bottom: request flow and automation
@@ -335,7 +317,7 @@ for i, (a, b) in enumerate([
     ("Renovate", "pinned images, weekly PRs"),
     ("Gatus + Beszel", "checks and metrics"),
     ("ntfy", "alerts to my phone, incl. Proxmox"),
-    ("Pocket ID", "one passkey for every admin UI"),
+    ("n8n", "no-model upkeep: releases, digests"),
 ]):
     y = fy + 58 + i * 21
     text(1188, y, "›", size=13, fill=NEON, weight=700)

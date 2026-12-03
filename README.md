@@ -43,7 +43,7 @@ Mark Lester Buenaobra: IT support engineer, homelab tinkerer, indie dev.
 
 ## The homelab section
 
-A small production environment run at home and managed as code: Proxmox, Docker Compose, Traefik, Pocket ID single sign-on, Cloudflare Tunnels and Tailscale. The diagram is drawn by [`tools/build-diagram.py`](tools/build-diagram.py) into [`site/assets/homelab.svg`](site/assets/homelab.svg), so it stays in step with the lab.
+A small production environment run at home and managed as code: Proxmox, Docker Compose, Traefik, Pocket ID single sign-on, Cloudflare Pages and Tailscale. The diagram is drawn by [`tools/build-diagram.py`](tools/build-diagram.py) into [`site/assets/homelab.svg`](site/assets/homelab.svg), so it stays in step with the lab.
 
 <p align="center">
   <img src="docs/shots/lab.png" alt="Public-safe homelab network diagram" width="860">
