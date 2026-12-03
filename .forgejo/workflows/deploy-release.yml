@@ -1,0 +1,22 @@
+# Deploys site/ to Cloudflare Pages when n8n commits a version bump ("auto(release): ..." on main).
+# Runs on the Forgejo runner (VM 111, label "docker"). No model, no tokens spent.
+# Needs Actions secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (set once via the Forgejo API).
+# Manual edits to the site are still deployed by hand with tools/deploy.ps1.
+name: deploy-release
+on:
+  push:
+    branches: [main]
+    paths: ["site/**"]
+
+jobs:
+  deploy:
+    if: startsWith(github.event.head_commit.message, 'auto(release):')
+    runs-on: docker
+    steps:
+      - uses: https://data.forgejo.org/actions/checkout@v4
+      - name: wrangler pages deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+        run: npx --yes wrangler@4.20.0 pages deploy site --project-name buenaobra --branch main --commit-hash "$GITHUB_SHA" --commit-message "release sync"
