@@ -17,24 +17,6 @@
     w: "#e6ffe0", y: "#c8ffd4", g: "#00ff41",
   };
   const SPRITES = {
-    avatar: [
-      "....kkkkkkkk....",
-      "..kkmmmmmmmmkk..",
-      ".kmmmmmmmmmmmmk.",
-      ".kmmhhhhhhhhmmk.",
-      ".kmhhhhhhhhhhmk.",
-      ".kmshhsssshhsmk.",
-      ".kmssksssskssmk.",
-      ".kmssssssssssmk.",
-      ".kmssssskssssmk.",
-      ".kmssswwwwsssmk.",
-      "..kmssssssssmk..",
-      "...kmmssssmmk...",
-      ".kmmmcmmmmcmmmk.",
-      "kmmmmmcmmcmmmmmk",
-      "kmmmmmmmmmmmmmmk",
-      "kkkkkkkkkkkkkkkk",
-    ],
     moto: [
       "..........kkk...",
       "...kkkk..kcc....",
