@@ -7,7 +7,7 @@
 <text x="290" y="52" font-size="20" fill="#c8ffd4" font-weight="400" text-anchor="start">network diagram</text>
 <text x="40" y="76" font-size="13" fill="#9fb09f" font-weight="400" text-anchor="start">&gt; one Proxmox host, one Windows desktop, one flat LAN, Tailscale for away-from-home</text>
 <text x="1760" y="52" font-size="14" fill="#9fb09f" font-weight="400" text-anchor="end">Dec 2026</text>
-<text x="1760" y="72" font-size="11" fill="#9fb09f" font-weight="400" text-anchor="end">a VM per role · managed as code</text>
+<text x="1760" y="72" font-size="11" fill="#9fb09f" font-weight="400" text-anchor="end">a VM per role</text>
 <path d="M95 205 a38 38 0 0 1 10-74 a52 52 0 0 1 98-14 a40 40 0 0 1 70 30 a34 34 0 0 1 -6 58 z" fill="#1c1e1c" stroke="#3d453d" stroke-width="1.5"/>
 <text x="188" y="168" font-size="16" fill="#e4efe4" font-weight="700" text-anchor="middle">Internet</text>
 <text x="188" y="188" font-size="12" fill="#9fb09f" font-weight="400" text-anchor="middle">ISP fiber</text>

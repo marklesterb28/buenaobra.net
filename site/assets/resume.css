@@ -28,7 +28,9 @@ a.cert { text-decoration: underline; text-decoration-color: #9aa5b1; text-underl
 h1 { margin: 0; font-size: 21pt; line-height: 1.1; letter-spacing: .01em; }
 .title { margin: 2pt 0 4pt; font-size: 11.5pt; color: var(--accent); font-weight: 600; }
 .contact { margin: 0; font-size: 9.2pt; color: var(--dim); }
-.contact > * + *::before { content: "·"; margin: 0 6px; color: var(--rule); }
+.contact a { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 2px; }
+.contact .main-link { font-weight: 700; font-size: 10.2pt; color: var(--accent); text-decoration-color: var(--accent); }
+.contact > * + *::before { display: inline-block; text-decoration: none; content: "·"; margin: 0 6px; color: var(--rule); }
 
 section { margin-top: 9pt; }
 h2 {
@@ -45,6 +47,16 @@ li { margin: 1.2pt 0; }
 h3 { margin: 0; font-size: 10.6pt; }
 .when { flex: none; font-size: 9.5pt; color: var(--dim); font-weight: 600; }
 .org { font-size: 9.6pt; color: var(--dim); font-style: italic; }
+.job { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6pt; }
+.jh { display: contents; }
+.job h3 { order: 1; }
+.job .org { order: 2; flex: 1 1 0; min-width: 0; }
+.job .org::before { content: "· "; }
+.job .when { order: 3; margin-left: auto; }
+.job > .ladder { order: 4; flex: 1 0 100%; }
+.job > ul { order: 5; flex: 1 0 100%; }
+.job[class*="series-"] { border-left: 2pt solid var(--accent); padding-left: 6pt; margin-top: 3pt; }
+.job[data-series]::before { content: attr(data-series); flex: 1 0 100%; font-size: 8pt; line-height: 1.15; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
 .ladder { font-size: 9.3pt; color: var(--accent); margin-top: 1pt; }
 
 .keep { break-inside: avoid; }
@@ -68,7 +80,8 @@ h2.mt { margin-top: 9pt; }
 }
 @media (max-width: 640px) {
   .page { padding: 20px 16px; }
-  .jh { flex-direction: column; gap: 0; }
+  .job { display: block; }
+  .job .org::before { content: ""; }
   .skills, .two { grid-template-columns: 1fr; }
   .skills dd { margin-bottom: 4pt; }
 }
