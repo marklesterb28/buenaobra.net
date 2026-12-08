@@ -1,12 +1,12 @@
 /* buenaobra.net — Matrix-style green-phosphor terminal theme with a plain reading mode */
 
 :root {
-  --bg: #1c1e1c;
-  --bg-2: #232623;
-  --panel: #272b27;
-  --line: #3d453d;
-  --text: #e4efe4;
-  --dim: #9fb09f;
+  --bg: #050a06;
+  --bg-2: #08110a;
+  --panel: #0a150c;
+  --line: #1c4a28;
+  --text: #b6f5c4;
+  --dim: #6fae80;
   --cyan: #00ff41;
   --mag: #c8ffd4;
   --green: #00ff41;
@@ -59,7 +59,7 @@ body {
 
 a { color: var(--cyan); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
-strong { color: #fff; font-weight: 600; }
+strong { color: #e6ffec; font-weight: 600; }
 :root[data-mode="plain"] strong { color: var(--text); }
 mark { background: none; color: var(--mag); text-shadow: var(--glow-m); font-weight: 600; }
 kbd { font: inherit; border: 1px solid var(--line); padding: 0 .35em; border-radius: var(--radius); }
