@@ -60,45 +60,6 @@
   setMode(asked === "plain" || asked === "neon" ? asked : store.get("mode") === "plain" ? "plain" : "neon", false);
   toggle.addEventListener("click", () => setMode(root.dataset.mode === "plain" ? "neon" : "plain", true));
 
-  /* ---------- Digital rain (neon mode, motion allowed) ---------- */
-  (function rain() {
-    const cv = document.createElement("canvas");
-    cv.className = "rain"; cv.setAttribute("aria-hidden", "true");
-    document.body.prepend(cv);
-    const ctx = cv.getContext("2d");
-    const glyphs = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン0123456789:.=*+<>|";
-    const size = 16;
-    let drops = [], w = 0, h = 0, last = 0;
-    function fit() {
-      w = cv.width = window.innerWidth; h = cv.height = window.innerHeight;
-      const cols = Math.ceil(w / size);
-      drops = Array.from({ length: cols }, () => Math.floor(Math.random() * -h / size));
-      ctx.fillStyle = "#1c1e1c"; ctx.fillRect(0, 0, w, h);
-    }
-    function frame(t) {
-      requestAnimationFrame(frame);
-      if (document.hidden || root.dataset.mode === "plain" || t - last < 60) return;
-      last = t;
-      draw();
-    }
-    function draw() {
-      ctx.fillStyle = "rgba(28, 30, 28, .09)"; ctx.fillRect(0, 0, w, h);
-      ctx.font = `${size}px monospace`;
-      for (let i = 0; i < drops.length; i++) {
-        const y = drops[i] * size;
-        if (y > 0) {
-          ctx.fillStyle = Math.random() < .08 ? "#c8ffd4" : "#00ff41";
-          ctx.fillText(glyphs[(Math.random() * glyphs.length) | 0], i * size, y);
-        }
-        drops[i] = y > h && Math.random() > .975 ? 0 : drops[i] + 1;
-      }
-    }
-    const still = () => { for (let n = 0; n < 80; n++) draw(); };  // a static frame of rain, no motion
-    fit();
-    if (reduced) { still(); window.addEventListener("resize", () => { fit(); still(); }); }
-    else { window.addEventListener("resize", fit); requestAnimationFrame(frame); }
-  })();
-
   /* ---------- Print (Ctrl+P still prints the page; the resume is resume.pdf) ---------- */
   document.querySelectorAll('[data-action="print"]').forEach((b) => b.addEventListener("click", () => window.print()));
 
